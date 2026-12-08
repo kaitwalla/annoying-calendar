@@ -55,7 +55,7 @@ await Promise.all([
     const html = await readFile(new URL('../public/reminder.html', import.meta.url), 'utf8');
     const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
     const hash = createHash('sha256').update(script).digest('base64');
-    const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'unsafe-inline'">`;
+    const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; style-src 'self' 'unsafe-inline'; font-src 'self'">\n<link rel="stylesheet" href="fonts.css">`;
     await writeFile(new URL('reminder.html', output), html.replace(/<link rel="stylesheet"[^>]+>/, csp));
   })(),
 ]);

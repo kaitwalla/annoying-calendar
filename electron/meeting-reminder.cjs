@@ -32,6 +32,8 @@ function createReminderController({ load, onAction }) {
     destroyReminderWindows();
   }
 
+  const background = (payload) => payload.theme?.vars?.['--white'] || '#ffffff';
+
   function openReminderWindow(payload) {
     if (!payload || !Number.isFinite(payload.startMs) || typeof payload.occKey !== 'string') return;
     currentReminder = payload;
@@ -39,7 +41,7 @@ function createReminderController({ load, onAction }) {
     // the data on every monitor and resurface them.
     const live = reminderWins.filter((w) => w && !w.isDestroyed());
     if (live.length) {
-      for (const w of live) { w.webContents.send('taskist:reminder-data', payload); w.show(); }
+      for (const w of live) { w.setBackgroundColor(background(payload)); w.webContents.send('taskist:reminder-data', payload); w.show(); }
       live[0].focus();
       return;
     }
@@ -48,7 +50,7 @@ function createReminderController({ load, onAction }) {
       const w = new BrowserWindow({
         x: disp.bounds.x, y: disp.bounds.y, width: disp.bounds.width, height: disp.bounds.height,
         frame: false, show: false, resizable: false, movable: false, minimizable: false, maximizable: false,
-        fullscreenable: true, skipTaskbar: true, backgroundColor: '#ffffff', title: 'Meeting Reminder',
+        fullscreenable: true, skipTaskbar: true, backgroundColor: background(payload), title: 'Meeting Reminder',
         webPreferences: { contextIsolation: true, nodeIntegration: false, preload: path.join(__dirname, 'reminder-preload.cjs') },
       });
       w.setAlwaysOnTop(true, 'screen-saver');

@@ -8,7 +8,8 @@ import { popoverPosition } from './popover-position.mjs';
 import { THEMES, themeById } from './themes.mjs';
 
 app.setName('Annoying Calendar');
-app.setPath('userData', path.join(app.getPath('appData'), 'Taskist Calendar'));
+app.setPath('userData', path.join(app.getPath('appData'), 'Annoying Calendar'));
+const legacyStorePath = path.join(app.getPath('appData'), 'Taskist Calendar', 'calendar.json');
 
 let state = initialState;
 let storePath;
@@ -24,6 +25,11 @@ let quitting = false;
 let interval;
 let stopWatching;
 let refreshPending = false;
+
+function reminderTheme() {
+  const theme = themeById(state.theme);
+  return { id: theme.id, colorScheme: theme.colorScheme, vars: { ...theme.vars, ...theme.tokens } };
+}
 
 function publicState() {
   return { ...state, error, working };
@@ -243,7 +249,7 @@ function registerHandlers() {
     });
   }
   ipcMain.on('taskist:reminder-open', (event, payload) => {
-    if (event.sender === mainWindow?.webContents && event.senderFrame === event.sender.mainFrame) reminder.open(payload);
+    if (event.sender === mainWindow?.webContents && event.senderFrame === event.sender.mainFrame) reminder.open({ ...payload, theme: reminderTheme() });
   });
   ipcMain.on('taskist:reminder-action', (event, action) => reminder.act(event.sender, action));
 }
@@ -269,9 +275,15 @@ if (!app.requestSingleInstanceLock()) {
     await mkdir(directory, { recursive: true, mode: 0o700 });
     storePath = path.join(directory, 'calendar.json');
     try {
-      const stored = JSON.parse(await readFile(storePath, 'utf8'));
+      let legacy = false;
+      const text = await readFile(storePath, 'utf8').catch(async (cause) => {
+        if (cause.code !== 'ENOENT') throw cause;
+        legacy = true;
+        return readFile(legacyStorePath, 'utf8');
+      });
+      const stored = JSON.parse(text);
       state = migrateState(stored);
-      if (Object.hasOwn(stored, 'encryptedCredentials')) await save(state);
+      if (legacy || Object.hasOwn(stored, 'encryptedCredentials')) await save(state);
     } catch (cause) {
       if (cause.code !== 'ENOENT') throw cause;
     }

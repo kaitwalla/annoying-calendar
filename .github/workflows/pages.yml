@@ -3,7 +3,7 @@ name: Deploy product page
 on:
   push:
     branches: [main]
-    paths: [site/**, .github/workflows/pages.yml]
+    paths: [site/**, app/themes.mjs, app/fonts.css, app/fonts/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -24,8 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
+      - run: sh site/assemble.sh _site
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -6,17 +6,54 @@
 <title>Meeting Reminder</title>
 <link rel="stylesheet" href="ds/styles.css" />
 <style>
-  html, body { margin: 0; height: 100%; background: #fff; color: #000; }
-  body { font-family: 'Work Sans', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; -webkit-font-smoothing: antialiased; }
-  #card { width: min(840px, 90vw); text-align: center; padding: 0 24px; box-sizing: border-box; }
-  #count { font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; font-size: 18px; color: #000; }
-  body.now #count { color: #FF0000; }
-  #title { font-family: 'Archivo Black', 'Work Sans', sans-serif; font-size: clamp(40px, 7vw, 72px); line-height: 1.04; margin: 18px 0 14px; word-break: break-word; }
-  #meta { font-family: 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; color: #444; }
-  #org { font-family: 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase; font-size: 12px; color: #777; margin-top: 6px; }
+  html, body { margin: 0; height: 100%; background: var(--white, #fff); color: var(--black, #000); }
+  body { font-family: var(--cal-font-body, 'Work Sans', system-ui, sans-serif); display: flex; align-items: center; justify-content: center; -webkit-font-smoothing: antialiased; }
+  #card { position: relative; width: min(840px, 90vw); text-align: center; padding: 48px 24px; box-sizing: border-box; border-radius: var(--cal-radius, 0); }
+  #count { font-family: var(--cal-font-mono, 'Space Mono', monospace); font-weight: 700; letter-spacing: 4px; text-transform: uppercase; font-size: 18px; }
+  body.now #count { color: var(--danger, #FF0000); }
+  #title { font-family: var(--cal-font-display, 'Archivo Black', 'Work Sans', sans-serif); font-weight: 400; font-size: clamp(40px, 7vw, 72px); line-height: 1.04; margin: 18px 0 14px; word-break: break-word; }
+  #meta { font-family: var(--cal-font-mono, 'Space Mono', monospace); letter-spacing: 1px; text-transform: uppercase; font-size: 14px; color: var(--content-secondary, #444); }
+  #org { font-family: var(--cal-font-mono, 'Space Mono', monospace); letter-spacing: 1px; text-transform: uppercase; font-size: 12px; color: var(--content-tertiary, #777); margin-top: 6px; }
   #buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 44px; }
-  button { font-family: 'Work Sans', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; padding: 16px 26px; cursor: pointer; box-sizing: border-box; border: 3px solid #000; background: #fff; color: #000; }
-  button#join { background: #000; color: #fff; }
+  button { font-family: var(--cal-font-body, 'Work Sans', sans-serif); font-weight: 700; font-size: 15px; letter-spacing: var(--cal-tracking, 1.5px); text-transform: var(--cal-case, uppercase); padding: 16px 26px; cursor: pointer; box-sizing: border-box; border: var(--cal-border-3, 3px) solid var(--black, #000); border-radius: var(--cal-radius-pill, 0); background: var(--white, #fff); color: var(--black, #000); }
+  button#join { background: var(--black, #000); color: var(--white, #fff); box-shadow: var(--cal-glow-focus, none); }
+  button:focus-visible { outline: 2px solid var(--focus, #0000ff); outline-offset: 3px; }
+
+  [data-theme="default"] button, [data-theme="dark"] button { box-shadow: 5px 5px 0 var(--black); }
+  [data-theme="default"] #title, [data-theme="dark"] #title { text-transform: uppercase; }
+
+  [data-theme="terminal"] body { background: repeating-linear-gradient(transparent 0 3px, #0009 3px 4px) fixed, var(--white); }
+  [data-theme="terminal"] #title { font-size: clamp(56px, 10vw, 112px); text-shadow: 0 0 14px #33ff6680; }
+  [data-theme="terminal"] #title::after { content: ''; display: inline-block; width: .42em; height: .72em; margin-left: .12em; background: currentColor; animation: blink 1s steps(1) infinite; }
+  [data-theme="terminal"] #count::before { content: '> '; }
+  [data-theme="terminal"] button::before { content: '[ '; }
+  [data-theme="terminal"] button::after { content: ' ]'; }
+  [data-theme="terminal"] button { border: 0; padding: 12px 8px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { [data-theme="terminal"] #title::after { animation: none; } }
+
+  [data-theme="vaporwave"] body { background: linear-gradient(transparent 50%, #482261) fixed, var(--white); }
+  [data-theme="vaporwave"] body::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 34vh; pointer-events: none;
+    background: linear-gradient(90deg, #ff79c64d 1px, transparent 1px) center / 56px 100%, linear-gradient(#ff79c64d 1px, transparent 1px) 0 0 / 100% 28px;
+    mask-image: linear-gradient(transparent, #000); }
+  [data-theme="vaporwave"] #title { font-style: italic; text-shadow: 0 0 18px #ff79c680; }
+  [data-theme="vaporwave"] #title::after { content: ''; display: block; height: 30px; margin: 14px auto 0; width: min(520px, 80%);
+    background: linear-gradient(105deg, #ff9edf, #ffaf8e 48%, #a877ff);
+    mask-image: linear-gradient(black 0 13px, transparent 13px 15px, black 15px 21px, transparent 21px 24px, black 24px 27px, transparent 27px 30px); }
+  [data-theme="vaporwave"] #count { color: #73f5ee; }
+
+  [data-theme="retro"] #card { background: var(--grey-sunken); border: 3px solid var(--black); box-shadow: 8px 8px 0 #c2571a; }
+  [data-theme="retro"] #card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 18px; border-radius: 7px 7px 0 0;
+    background: linear-gradient(#c2571a 0 6px, #e08a1e 6px 12px, #e8b830 12px 18px); }
+  [data-theme="retro"] #title { text-shadow: 3px 3px 0 #e8b830; }
+
+  [data-theme="solarized-light"] #count, [data-theme="solarized-light"] #meta { font-variant: small-caps; text-transform: none; }
+
+  [data-theme="nord"] body { background: radial-gradient(ellipse at 20% 0%, #a3be8c33, transparent 55%), radial-gradient(ellipse at 80% 10%, #88c0d033, transparent 50%), var(--white); }
+  [data-theme="nord"] #card { background: #3b425299; border: 1px solid #4c566a; backdrop-filter: blur(12px); box-shadow: var(--cal-shadow-dialog); }
+
+  [data-theme="dracula"] #title { color: #bd93f9; text-shadow: 0 0 22px #bd93f966; }
+  [data-theme="dracula"] #title::before, [data-theme="dracula"] #title::after { content: ' \2766 '; color: #ff79c6; font-size: .5em; vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -50,7 +87,15 @@
       document.body.classList.remove('now');
     }
   }
+  function applyTheme(theme) {
+    var root = document.documentElement;
+    if (!theme) return;
+    Object.keys(theme.vars || {}).forEach(function (name) { root.style.setProperty(name, theme.vars[name]); });
+    root.dataset.theme = theme.id;
+    root.style.colorScheme = theme.colorScheme || 'light';
+  }
   function setup() {
+    applyTheme(data.theme);
     document.getElementById('title').textContent = data.title || '(meeting)';
     var meta = clock(data.startMs) + (data.endMs ? ('–' + clock(data.endMs)) : '');
     if (data.location) meta += ' · ' + data.location;

@@ -41,11 +41,14 @@ and staple both the app and the DMG.
 
 ## Screenshots
 
-Captures all eight themes with synthetic events into `app/dist/shots/`:
+Captures all eight themes and the full-screen reminder with synthetic events into `app/dist/shots/`:
 
 ```sh
 docker run --rm -v "$PWD":/app -v annoying-calendar-nm:/app/node_modules -w /app -e ELECTRON_SKIP_BINARY_DOWNLOAD=1 node:24 sh -c "npm ci && npm run build"
-docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.55.0-noble bash -lc "cd /tmp && npm i playwright@1.55.0 >/dev/null 2>&1 && cd /work && NODE_PATH=/tmp/node_modules node app/test/theme-shots.cjs"
+docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.55.0-noble bash -lc "cd /tmp && npm i playwright@1.55.0 >/dev/null 2>&1 && cd /work && NODE_PATH=/tmp/node_modules sh -c 'node app/test/theme-shots.cjs && node app/test/reminder-shots.cjs'"
 ```
 
-The product page in `site/` is deployed to GitHub Pages on every push to `main`.
+To update the product page, export them as JPEGs to `site/img/<theme>/<view>.jpg`.
+`npm run site` assembles the page into `app/dist/site/` for a local preview
+(serve it over HTTP; it loads `themes.mjs` as a module). GitHub Pages deploys it
+on every push to `main`.

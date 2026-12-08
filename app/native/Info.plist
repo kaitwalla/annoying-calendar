@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key>
-    <string>com.kaitlyn.taskist.calendar.eventkit-helper</string>
+    <string>com.kaitwalla.annoyingcalendar.eventkit-helper</string>
     <key>NSCalendarsFullAccessUsageDescription</key>
     <string>Annoying Calendar shows the events from the calendars you choose.</string>
     <key>NSCalendarsUsageDescription</key>

@@ -4,80 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Annoying Calendar</title>
+<link rel="stylesheet" href="fonts.css">
 <style>
-  :root { --ink: #111; --paper: #fff; --grey: #666; --rule: 3px solid var(--ink); }
+  :root { --black: #181818; --white: #fff; --grey-sunken: #f4f4f4; --grey-border: #dadada; --content-secondary: #444; --focus: #315dc6; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
-  main { max-width: 1080px; margin: 0 auto; padding: 56px 28px 80px; }
-  h1 { font-size: clamp(44px, 8vw, 92px); line-height: .95; letter-spacing: -.03em; margin: 0 0 20px; font-weight: 900; text-transform: uppercase; }
-  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 18px; padding-bottom: 10px; border-bottom: var(--rule); }
+  body { margin: 0; background: var(--white); color: var(--black); font: 17px/1.55 var(--cal-font-body, -apple-system, BlinkMacSystemFont, sans-serif); transition: background .2s, color .2s; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 28px 80px; }
+  a { color: var(--focus); }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font: 13px var(--cal-font-mono, ui-monospace, monospace); color: var(--content-secondary); text-transform: uppercase; letter-spacing: .08em; }
+  .bar label { display: flex; align-items: center; gap: 10px; }
+  select { font: inherit; text-transform: none; letter-spacing: 0; color: var(--black); background: var(--grey-sunken); border: var(--cal-border-2, 2px) solid var(--black); border-radius: var(--cal-radius, 0); padding: 6px 10px; }
+  h1 { font-family: var(--cal-font-display, sans-serif); font-weight: 400; font-size: clamp(48px, 9vw, 104px); line-height: .95; margin: 40px 0 20px; text-transform: var(--cal-case, uppercase); }
+  h2 { font: 700 13px var(--cal-font-mono, monospace); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 18px; padding-bottom: 10px; border-bottom: var(--cal-border-3, 3px) solid var(--black); }
   .lede { font-size: 22px; max-width: 640px; margin: 0 0 28px; }
-  .meta { font: 13px ui-monospace, Menlo, monospace; color: var(--grey); text-transform: uppercase; letter-spacing: .08em; }
-  .btn { display: inline-block; border: var(--rule); padding: 12px 22px; font-weight: 800; color: var(--ink); text-decoration: none; box-shadow: 5px 5px 0 var(--ink); margin: 4px 16px 8px 0; }
-  a { color: var(--ink); }
-  .btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+  .btn { display: inline-block; border: var(--cal-border-3, 3px) solid var(--black); border-radius: var(--cal-radius-pill, 0); padding: 12px 22px; font-weight: 800; color: var(--black); text-decoration: none; margin: 4px 16px 8px 0; background: var(--white); }
+  .btn.primary { background: var(--black); color: var(--white); box-shadow: var(--cal-glow-focus, none); }
   section { margin-top: 72px; }
-  img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
   figure { margin: 0; }
-  figcaption { font-size: 14px; color: var(--grey); margin-top: 8px; }
+  img { display: block; width: 100%; height: auto; border: var(--cal-border-2, 2px) solid var(--black); border-radius: var(--cal-radius, 0); }
+  figcaption { font-size: 14px; color: var(--content-secondary); margin-top: 8px; }
   .hero { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; margin-top: 40px; }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border-top: var(--rule); }
-  .features div { padding: 18px 20px 20px 0; border-bottom: 1px solid #ccc; }
-  .features b { display: block; font-size: 18px; margin-bottom: 4px; }
-  .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
-  .themes figcaption { font-weight: 700; color: var(--ink); }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border-top: var(--cal-border-3, 3px) solid var(--black); }
+  .features div { padding: 18px 20px 20px 0; border-bottom: 1px solid var(--grey-border); }
+  .features b { display: block; font-size: 18px; margin-bottom: 4px; }
   ol { padding-left: 22px; max-width: 720px; }
   ol li { margin-bottom: 10px; }
-  kbd { font: 14px ui-monospace, Menlo, monospace; border: 1px solid var(--ink); padding: 1px 6px; }
-  footer { margin-top: 72px; padding-top: 14px; border-top: var(--rule); }
+  kbd { font: 14px var(--cal-font-mono, monospace); border: 1px solid var(--black); border-radius: var(--cal-radius, 0); padding: 1px 6px; }
+  footer { margin-top: 72px; padding-top: 14px; border-top: var(--cal-border-3, 3px) solid var(--black); font: 13px var(--cal-font-mono, monospace); color: var(--content-secondary); }
+
+  [data-theme="default"] .btn, [data-theme="dark"] .btn { box-shadow: 5px 5px 0 var(--black); }
+  [data-theme="terminal"] body { background: repeating-linear-gradient(transparent 0 3px, #0009 3px 4px) fixed, var(--white); }
+  [data-theme="terminal"] h1 { text-shadow: 0 0 14px #33ff6680; }
+  [data-theme="terminal"] h1::after { content: ''; display: inline-block; width: .42em; height: .72em; margin-left: .12em; background: currentColor; animation: blink 1s steps(1) infinite; }
+  [data-theme="terminal"] h2::before { content: '> '; }
+  [data-theme="vaporwave"] body { background: linear-gradient(transparent 60%, #482261) fixed, var(--white); }
+  [data-theme="vaporwave"] h1 { font-style: italic; text-shadow: 0 0 18px #ff79c680; }
+  [data-theme="vaporwave"] h1::after { content: ''; display: block; height: 30px; margin-top: 14px; width: min(520px, 80%); background: linear-gradient(105deg, #ff9edf, #ffaf8e 48%, #a877ff); mask-image: linear-gradient(black 0 13px, transparent 13px 15px, black 15px 21px, transparent 21px 24px, black 24px 27px, transparent 27px 30px); }
+  [data-theme="retro"] h1 { text-shadow: 4px 4px 0 #e8b830; }
+  [data-theme="retro"] body { border-top: 18px solid; border-image: linear-gradient(#c2571a 0 6px, #e08a1e 6px 12px, #e8b830 12px 18px) 18; }
+  [data-theme="nord"] body { background: radial-gradient(ellipse at 20% 0%, #a3be8c26, transparent 50%), radial-gradient(ellipse at 80% 0%, #88c0d026, transparent 45%), var(--white); }
+  [data-theme="dracula"] h1 { color: #bd93f9; text-shadow: 0 0 22px #bd93f966; }
+  [data-theme="dracula"] h2::after { content: ' \2766'; color: #ff79c6; }
+  [data-theme="solarized-light"] h2 { font-variant: small-caps; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   @media (max-width: 760px) { .hero, .pair { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <main>
-  <p class="meta">macOS 14+ · Free · Your data stays on your Mac</p>
-  <h1>Annoying<br>Calendar</h1>
+  <div class="bar">
+    <span>macOS 14+ · Free · Your data stays on your Mac</span>
+    <label>Theme <select id="theme" aria-label="Theme"></select></label>
+  </div>
+  <h1>Annoying Calendar</h1>
   <p class="lede">A menu-bar calendar that won't let you miss a meeting. It shows today at a glance, puts the join link one click away, and puts a full-screen reminder in front of you when a meeting is about to start.</p>
-  <a class="btn" href="https://github.com/kaitwalla/annoying-calendar/releases/latest/download/Annoying-Calendar.dmg">Download for Mac</a>
-  <a class="btn" href="#themes">See the themes</a>
+  <a class="btn primary" href="https://github.com/kaitwalla/annoying-calendar/releases/latest/download/Annoying-Calendar.dmg">Download for Mac</a>
+  <a class="btn" href="#install">How to install</a>
 
   <div class="hero">
-    <figure><img src="img/default-list.jpg" alt="The agenda view, listing today's and tomorrow's meetings with join buttons"><figcaption>Your agenda, with the current meeting highlighted.</figcaption></figure>
-    <figure><img src="img/default-popover.jpg" alt="The menu-bar dropdown showing today's meetings and countdowns"><figcaption>Click the menu-bar icon to see today.</figcaption></figure>
+    <figure><img data-shot="list" alt="The agenda view, listing today's and tomorrow's meetings with join buttons"><figcaption>Your agenda, with the current meeting highlighted.</figcaption></figure>
+    <figure><img data-shot="popover" alt="The menu-bar dropdown showing today's meetings and countdowns"><figcaption>Click the menu-bar icon to see today.</figcaption></figure>
   </div>
+
+  <section>
+    <h2>The annoying part</h2>
+    <div class="pair">
+      <figure><img data-shot="reminder-soon" alt="Full-screen reminder counting down to a meeting, with Join, Snooze and Dismiss buttons"><figcaption>Before the meeting: the whole screen, with a countdown and the join link.</figcaption></figure>
+      <figure><img data-shot="reminder-now" alt="Full-screen reminder showing Starting now"><figcaption>At the start time it comes back.</figcaption></figure>
+    </div>
+  </section>
 
   <section>
     <h2>What it does</h2>
     <div class="features">
-      <div><b>Full-screen reminders</b>The annoying part. A reminder fills the screen before each meeting, at the lead times you pick.</div>
+      <div><b>Full-screen reminders</b>A reminder fills the screen before each meeting, at the lead times you pick.</div>
       <div><b>One-click join</b>Zoom, Meet, Teams and Webex links are found in the event and become a Join button.</div>
       <div><b>Today in the menu bar</b>See what's next and how long until it starts, without opening anything.</div>
       <div><b>Every account you already have</b>Reads macOS Calendar, so Google, iCloud, Exchange and the rest just work. No sign-in.</div>
       <div><b>Private</b>No server and no account. Events never leave your Mac.</div>
-      <div><b>Keyboard toggle</b>Press <kbd>⌃⌥⇧⌘Y</kbd> to show or hide the window from anywhere.</div>
+      <div><b>Eight themes</b>Each with its own fonts, shapes and colours. Try them with the picker at the top.</div>
     </div>
   </section>
 
   <section>
     <h2>Agenda or month</h2>
     <div class="pair">
-      <figure><img src="img/vaporwave-month.jpg" alt="Month view in the Vaporwave theme"><figcaption>Month view in Vaporwave.</figcaption></figure>
-      <figure><img src="img/retro-detail.jpg" alt="Event details in the Retro theme"><figcaption>Click any event for its details and join link.</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="themes">
-    <h2>Eight themes, each with its own personality</h2>
-    <div class="themes">
-      <figure><img src="img/default-list.jpg" alt="Default theme"><figcaption>Default</figcaption></figure>
-      <figure><img src="img/dark-list.jpg" alt="Dark theme"><figcaption>Dark</figcaption></figure>
-      <figure><img src="img/vaporwave-list.jpg" alt="Vaporwave theme"><figcaption>Vaporwave</figcaption></figure>
-      <figure><img src="img/retro-list.jpg" alt="Retro theme"><figcaption>Retro</figcaption></figure>
-      <figure><img src="img/terminal-list.jpg" alt="Terminal theme"><figcaption>Terminal</figcaption></figure>
-      <figure><img src="img/solarized-light-list.jpg" alt="Solarized Light theme"><figcaption>Solarized Light</figcaption></figure>
-      <figure><img src="img/nord-list.jpg" alt="Nord theme"><figcaption>Nord</figcaption></figure>
-      <figure><img src="img/dracula-list.jpg" alt="Dracula theme"><figcaption>Dracula</figcaption></figure>
+      <figure><img data-shot="month" alt="Month view"><figcaption>Month view.</figcaption></figure>
+      <figure><img data-shot="detail" alt="Event details"><figcaption>Click any event for its details and join link.</figcaption></figure>
     </div>
   </section>
 
@@ -86,13 +101,34 @@
     <ol>
       <li><a href="https://github.com/kaitwalla/annoying-calendar/releases/latest/download/Annoying-Calendar.dmg">Download the DMG</a>, then drag <b>Annoying Calendar</b> into Applications and open it.</li>
       <li>Click <b>Allow calendar access</b> and grant full access.</li>
-      <li>In <b>Settings</b>, choose which calendars to show and when reminders should appear.</li>
-      <li>Optional: right-click the menu-bar icon and turn on <b>Launch at Login</b>.</li>
+      <li>In <b>Settings</b>, choose which calendars to show, when reminders appear, and your theme.</li>
+      <li>Optional: right-click the menu-bar icon and turn on <b>Launch at Login</b>. Press <kbd>⌃⌥⇧⌘Y</kbd> to show the window from anywhere.</li>
     </ol>
-    <figure style="max-width:720px"><img src="img/default-settings.jpg" alt="Settings: calendar access, calendars to show, reminders and themes"><figcaption>Settings: calendars, reminders and themes.</figcaption></figure>
+    <figure style="max-width:720px"><img data-shot="settings" alt="Settings: calendar access, calendars to show, reminders and themes"><figcaption>Settings.</figcaption></figure>
   </section>
 
-  <footer class="meta">Annoying Calendar · <a href="https://github.com/kaitwalla/annoying-calendar">Source on GitHub</a> · Screenshots use sample events</footer>
+  <footer>Annoying Calendar · <a href="https://github.com/kaitwalla/annoying-calendar">Source on GitHub</a> · Screenshots use sample events</footer>
 </main>
+<script type="module">
+  import { THEMES, applyTheme } from './themes.mjs';
+  const select = document.getElementById('theme');
+  for (const { id, label } of THEMES) select.add(new Option(label, id));
+  const ids = THEMES.map((theme) => theme.id);
+  const pick = (id) => (ids.includes(id) ? id : 'default');
+
+  function show(id) {
+    applyTheme(id);
+    document.documentElement.style.fontFamily = '';
+    select.value = id;
+    for (const img of document.querySelectorAll('img[data-shot]')) img.src = `img/${id}/${img.dataset.shot}.jpg`;
+  }
+
+  select.addEventListener('change', () => {
+    localStorage.setItem('theme', select.value);
+    history.replaceState(null, '', `?theme=${select.value}${location.hash}`);
+    show(select.value);
+  });
+  show(pick(new URLSearchParams(location.search).get('theme') ?? localStorage.getItem('theme')));
+</script>
 </body>
 </html>

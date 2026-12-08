@@ -7,7 +7,7 @@
   "main": "dist/app/main.cjs",
   "build": {
     "npmRebuild": false,
-    "appId": "com.kaitlyn.taskist.calendar",
+    "appId": "com.kaitwalla.annoyingcalendar",
     "directories": {
       "output": "dist/packages"
     },
