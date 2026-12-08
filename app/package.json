@@ -1,0 +1,43 @@
+{
+  "name": "annoying-calendar",
+  "productName": "Annoying Calendar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local desktop calendar that reads macOS Calendar, with meeting reminders.",
+  "main": "dist/app/main.cjs",
+  "build": {
+    "npmRebuild": false,
+    "appId": "com.kaitlyn.taskist.calendar",
+    "directories": {
+      "output": "dist/packages"
+    },
+    "files": [
+      "dist/app/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "dist/app/eventkit-helper"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "../build/icon.icns",
+      "target": [
+        "dir",
+        "dmg"
+      ],
+      "minimumSystemVersion": "14.0",
+      "hardenedRuntime": true,
+      "x64ArchFiles": "**/eventkit-helper",
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSCalendarsFullAccessUsageDescription": "Annoying Calendar shows the events from the calendars you choose.",
+        "NSCalendarsUsageDescription": "Annoying Calendar shows the events from the calendars you choose."
+      },
+      "entitlements": "app/entitlements.mac.plist",
+      "entitlementsInherit": "app/entitlements.mac.plist"
+    },
+    "dmg": {
+      "artifactName": "Annoying-Calendar.dmg"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "annoying-calendar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Full-screen notifications for your calendars + a little menu bar helper",
+  "type": "module",
+  "scripts": {
+    "build": "node app/build.mjs",
+    "start": "npm run build && electron app",
+    "test": "node --test 'app/**/*.test.mjs'",
+    "dist": "npm run build && electron-builder --projectDir app --mac --dir --universal --config.electronVersion=\\\"$(node -p 'require(\\\"electron/package.json\\\").version')\\\"",
+    "release": "npm run build && electron-builder --projectDir app --mac --universal --config.electronVersion=\\\"$(node -p 'require(\\\"electron/package.json\\\").version')\\\" && sh app/notarize-dmg.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3",
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

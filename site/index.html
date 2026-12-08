@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annoying Calendar</title>
+<style>
+  :root { --ink: #111; --paper: #fff; --grey: #666; --rule: 3px solid var(--ink); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 56px 28px 80px; }
+  h1 { font-size: clamp(44px, 8vw, 92px); line-height: .95; letter-spacing: -.03em; margin: 0 0 20px; font-weight: 900; text-transform: uppercase; }
+  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 18px; padding-bottom: 10px; border-bottom: var(--rule); }
+  .lede { font-size: 22px; max-width: 640px; margin: 0 0 28px; }
+  .meta { font: 13px ui-monospace, Menlo, monospace; color: var(--grey); text-transform: uppercase; letter-spacing: .08em; }
+  .btn { display: inline-block; border: var(--rule); padding: 12px 22px; font-weight: 800; color: var(--ink); text-decoration: none; box-shadow: 5px 5px 0 var(--ink); margin: 4px 16px 8px 0; }
+  a { color: var(--ink); }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+  section { margin-top: 72px; }
+  img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+  figure { margin: 0; }
+  figcaption { font-size: 14px; color: var(--grey); margin-top: 8px; }
+  .hero { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; margin-top: 40px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border-top: var(--rule); }
+  .features div { padding: 18px 20px 20px 0; border-bottom: 1px solid #ccc; }
+  .features b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+  .themes figcaption { font-weight: 700; color: var(--ink); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  ol { padding-left: 22px; max-width: 720px; }
+  ol li { margin-bottom: 10px; }
+  kbd { font: 14px ui-monospace, Menlo, monospace; border: 1px solid var(--ink); padding: 1px 6px; }
+  footer { margin-top: 72px; padding-top: 14px; border-top: var(--rule); }
+  @media (max-width: 760px) { .hero, .pair { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="meta">macOS 14+ · Free · Your data stays on your Mac</p>
+  <h1>Annoying<br>Calendar</h1>
+  <p class="lede">A menu-bar calendar that won't let you miss a meeting. It shows today at a glance, puts the join link one click away, and puts a full-screen reminder in front of you when a meeting is about to start.</p>
+  <a class="btn" href="https://github.com/kaitwalla/annoying-calendar/releases/latest/download/Annoying-Calendar.dmg">Download for Mac</a>
+  <a class="btn" href="#themes">See the themes</a>
+
+  <div class="hero">
+    <figure><img src="img/default-list.jpg" alt="The agenda view, listing today's and tomorrow's meetings with join buttons"><figcaption>Your agenda, with the current meeting highlighted.</figcaption></figure>
+    <figure><img src="img/default-popover.jpg" alt="The menu-bar dropdown showing today's meetings and countdowns"><figcaption>Click the menu-bar icon to see today.</figcaption></figure>
+  </div>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="features">
+      <div><b>Full-screen reminders</b>The annoying part. A reminder fills the screen before each meeting, at the lead times you pick.</div>
+      <div><b>One-click join</b>Zoom, Meet, Teams and Webex links are found in the event and become a Join button.</div>
+      <div><b>Today in the menu bar</b>See what's next and how long until it starts, without opening anything.</div>
+      <div><b>Every account you already have</b>Reads macOS Calendar, so Google, iCloud, Exchange and the rest just work. No sign-in.</div>
+      <div><b>Private</b>No server and no account. Events never leave your Mac.</div>
+      <div><b>Keyboard toggle</b>Press <kbd>⌃⌥⇧⌘Y</kbd> to show or hide the window from anywhere.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Agenda or month</h2>
+    <div class="pair">
+      <figure><img src="img/vaporwave-month.jpg" alt="Month view in the Vaporwave theme"><figcaption>Month view in Vaporwave.</figcaption></figure>
+      <figure><img src="img/retro-detail.jpg" alt="Event details in the Retro theme"><figcaption>Click any event for its details and join link.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="themes">
+    <h2>Eight themes, each with its own personality</h2>
+    <div class="themes">
+      <figure><img src="img/default-list.jpg" alt="Default theme"><figcaption>Default</figcaption></figure>
+      <figure><img src="img/dark-list.jpg" alt="Dark theme"><figcaption>Dark</figcaption></figure>
+      <figure><img src="img/vaporwave-list.jpg" alt="Vaporwave theme"><figcaption>Vaporwave</figcaption></figure>
+      <figure><img src="img/retro-list.jpg" alt="Retro theme"><figcaption>Retro</figcaption></figure>
+      <figure><img src="img/terminal-list.jpg" alt="Terminal theme"><figcaption>Terminal</figcaption></figure>
+      <figure><img src="img/solarized-light-list.jpg" alt="Solarized Light theme"><figcaption>Solarized Light</figcaption></figure>
+      <figure><img src="img/nord-list.jpg" alt="Nord theme"><figcaption>Nord</figcaption></figure>
+      <figure><img src="img/dracula-list.jpg" alt="Dracula theme"><figcaption>Dracula</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <ol>
+      <li><a href="https://github.com/kaitwalla/annoying-calendar/releases/latest/download/Annoying-Calendar.dmg">Download the DMG</a>, then drag <b>Annoying Calendar</b> into Applications and open it.</li>
+      <li>Click <b>Allow calendar access</b> and grant full access.</li>
+      <li>In <b>Settings</b>, choose which calendars to show and when reminders should appear.</li>
+      <li>Optional: right-click the menu-bar icon and turn on <b>Launch at Login</b>.</li>
+    </ol>
+    <figure style="max-width:720px"><img src="img/default-settings.jpg" alt="Settings: calendar access, calendars to show, reminders and themes"><figcaption>Settings: calendars, reminders and themes.</figcaption></figure>
+  </section>
+
+  <footer class="meta">Annoying Calendar · <a href="https://github.com/kaitwalla/annoying-calendar">Source on GitHub</a> · Screenshots use sample events</footer>
+</main>
+</body>
+</html>

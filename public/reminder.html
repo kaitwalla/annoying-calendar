@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meeting Reminder</title>
+<link rel="stylesheet" href="ds/styles.css" />
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; color: #000; }
+  body { font-family: 'Work Sans', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; -webkit-font-smoothing: antialiased; }
+  #card { width: min(840px, 90vw); text-align: center; padding: 0 24px; box-sizing: border-box; }
+  #count { font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; font-size: 18px; color: #000; }
+  body.now #count { color: #FF0000; }
+  #title { font-family: 'Archivo Black', 'Work Sans', sans-serif; font-size: clamp(40px, 7vw, 72px); line-height: 1.04; margin: 18px 0 14px; word-break: break-word; }
+  #meta { font-family: 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; color: #444; }
+  #org { font-family: 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase; font-size: 12px; color: #777; margin-top: 6px; }
+  #buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 44px; }
+  button { font-family: 'Work Sans', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; padding: 16px 26px; cursor: pointer; box-sizing: border-box; border: 3px solid #000; background: #fff; color: #000; }
+  button#join { background: #000; color: #fff; }
+</style>
+</head>
+<body>
+  <div id="card">
+    <div id="count"></div>
+    <h1 id="title"></h1>
+    <div id="meta"></div>
+    <div id="org"></div>
+    <div id="buttons">
+      <button id="join" style="display:none"></button>
+      <button id="snooze" style="display:none">SNOOZE UNTIL MEETING</button>
+      <button id="dismiss">DISMISS</button>
+    </div>
+  </div>
+<script>
+  var data = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function clock(ms) { var d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function tick() {
+    if (!data) return;
+    var rem = data.startMs - Date.now();
+    var started = rem <= 0;
+    var c = document.getElementById('count');
+    if (started) {
+      c.textContent = 'STARTING NOW';
+      document.body.classList.add('now');
+      document.getElementById('snooze').style.display = 'none';
+    } else {
+      var m = Math.floor(rem / 60000), s = Math.floor((rem % 60000) / 1000);
+      c.textContent = 'STARTS IN ' + m + ':' + pad(s);
+      document.body.classList.remove('now');
+    }
+  }
+  function setup() {
+    document.getElementById('title').textContent = data.title || '(meeting)';
+    var meta = clock(data.startMs) + (data.endMs ? ('–' + clock(data.endMs)) : '');
+    if (data.location) meta += ' · ' + data.location;
+    document.getElementById('meta').textContent = meta;
+    document.getElementById('org').textContent = data.organizer ? ('ORGANIZER ' + data.organizer) : '';
+    var join = document.getElementById('join');
+    if (data.meetingLink && /^https?:\/\//i.test(data.meetingLink)) {
+      join.style.display = 'inline-flex';
+      join.textContent = (data.joinLabel || 'JOIN MEETING') + ' ↗';
+    } else { join.style.display = 'none'; }
+    var started = data.startMs - Date.now() <= 0;
+    document.getElementById('snooze').style.display = (data.lead > 0 && !started) ? 'inline-flex' : 'none';
+    tick();
+  }
+  if (window.reminderBridge) {
+    window.reminderBridge.onData(function (d) { data = d; setup(); });
+    document.getElementById('join').onclick = function () { window.reminderBridge.action('join'); };
+    document.getElementById('snooze').onclick = function () { window.reminderBridge.action('snooze'); };
+    document.getElementById('dismiss').onclick = function () { window.reminderBridge.action('dismiss'); };
+  }
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
